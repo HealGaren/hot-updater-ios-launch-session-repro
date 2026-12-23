@@ -1,5 +1,7 @@
 # hot-updater: iOS launch waits for `nsurlsessiond` on the main thread
 
+Reproduction for https://github.com/gronxb/hot-updater/issues/2151. The fix is https://github.com/gronxb/hot-updater/pull/2152.
+
 The React Native 0.88.0 template with `@hot-updater/react-native` 1.2.10 and nothing else. `SceneDelegate.bundleURL()` returns `HotUpdater.bundleURL()`. The app connects to no server.
 
 The scripts pause (`SIGSTOP`) the `nsurlsessiond` of one iOS simulator, launch the app, and resume it (`SIGCONT`). They signal only the process that belongs to the simulator you name, not the Mac's own or another simulator's.
