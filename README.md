@@ -2,6 +2,8 @@
 
 Reproduction for https://github.com/gronxb/hot-updater/issues/2151. The fix is https://github.com/gronxb/hot-updater/pull/2152.
 
+**This reproduces the delayed first screen on a simulator, not the termination (`0x8badf00d`).** The simulator did not terminate the app, even after `nsurlsessiond` was paused for 25 seconds. The terminations in the issue were recorded on physical devices.
+
 The React Native 0.88.0 template with `@hot-updater/react-native` 1.2.10 and nothing else. `SceneDelegate.bundleURL()` returns `HotUpdater.bundleURL()`. The app connects to no server.
 
 The scripts pause (`SIGSTOP`) the `nsurlsessiond` of one iOS simulator, launch the app, and resume it (`SIGCONT`). They signal only the process that belongs to the simulator you name, not the Mac's own or another simulator's.
@@ -40,4 +42,4 @@ Xcode 26.6, iOS 26.5 simulator (iPhone 17), Release build, 10 launches per case.
 
 Never paused, `bundleURL()` takes 14 ms in `original` and 2.5 ms in `fixed`.
 
-The simulator did not terminate the app, even after 25 seconds. On a device, iOS terminates an app that does not draw its first screen in time ([`0x8badf00d`](https://developer.apple.com/documentation/xcode/addressing-watchdog-terminations)); this repository does not reproduce that.
+On a device, iOS terminates an app that does not draw its first screen in time ([`0x8badf00d`](https://developer.apple.com/documentation/xcode/addressing-watchdog-terminations)).
